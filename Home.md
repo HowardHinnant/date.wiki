@@ -2,3 +2,7 @@ Welcome to the date wiki!
 
 * [Library Documentation Paper](http://howardhinnant.github.io/date_v2.html)
 * [Examples and Recipes](Examples-and-Recipes)
+
+***
+
+![CC BY Logo](http://mirrors.creativecommons.org/presskit/buttons/80x15/svg/by.svg) _This work is licensed under a [Creative Commons Attribution 4.0 International License](http://creativecommons.org/licenses/by/4.0/)._
