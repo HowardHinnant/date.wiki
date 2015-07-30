@@ -1,4 +1,4 @@
-This page contains examples and recipes contributed by community members. Feel free to add your own contributions by clicking on the "Edit" button. Please "sign" your contributions by adding a link to your GitHub profile.
+This page contains examples and recipes contributed by community members. Feel free to add your own contributions by clicking on the "Edit" button. Please "sign" your contributions by adding a link to your GitHub profile.  But please understand that your contributions will henceforth be considered donated under the Creative Commons Attribution 4.0 International License.  If this requirement is a problem for anyone, bring it to Howard's attention and we will try to work out a compromise.
 
 ##Contents
 - [Obtaining a `time_point` from `y/m/d h:m:s` components](#time_point_to_components)
