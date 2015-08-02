@@ -136,7 +136,7 @@ Example:
         auto ymd = 2015_y/55/250;
         std::cout << ymd << (ymd.ok() ? "\n" : " invalid date\n");
         ymd += months{0};
-        std::cout << ymd  << (ymd.ok() ? "\n" : " invalid date\n");
+        std::cout << ymd << (ymd.ok() ? "\n" : " invalid date\n");
         ymd = day_point(ymd);
         std::cout << ymd << (ymd.ok() ? "\n" : " invalid date\n");
     }
