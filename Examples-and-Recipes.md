@@ -147,7 +147,7 @@ Outputs:
     2019-07-250
     2020-03-06
 
-The specifications for these functions do not yet guarantee this "normalization behavior."  But the implementations has been thoroughly tested for this behavior and the specification will be updated soon.
+The specifications for these functions do not yet guarantee this "normalization behavior."  But the implementation has been thoroughly tested for this behavior and the specification will be updated soon.
 
 ***
 
