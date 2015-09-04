@@ -199,7 +199,7 @@ Now the number of microseconds since the start of the day needs to be computed. 
 
 I recently stumbled across this Stack Overflow question:
 
-http://stackoverflow.com/q/2536379/576911
+http://stackoverflow.com/q/19290421/576911
 
 And I decided to see if I could answer it (here) using this library.  The question asks:  How can I get the number of months between two dates?  And it gives two example dates:
 
