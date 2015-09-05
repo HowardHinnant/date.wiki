@@ -111,7 +111,8 @@ look if ported to this library.
             if (!d.ok())
                 throw std::exception{};
             auto birthday = day_point(d);
-            auto today = floor<days>(current_zone()->to_local(system_clock::now()).first);
+            auto today = floor<days>(current_zone()
+                                         ->to_local(system_clock::now()).first);
             auto days_alive = today - birthday;
             if (days_alive == days{1})
                 std::cout << "Born yesterday, very funny\n";
