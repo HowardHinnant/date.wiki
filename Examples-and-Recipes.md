@@ -8,6 +8,7 @@ This page contains examples and recipes contributed by community members. Feel f
 - [Difference in months between two dates](#deltamonths)
 - [Parsing ISO strings](http://stackoverflow.com/a/33438989/576911)
 - [2Gs Birthday](#birthday2gs)
+- [Calculating Ordinal Dates](#year_day)
 
 ***
 
@@ -278,6 +279,30 @@ One first creates the local time, and then converts that to UTC using the `Zone`
 Note that without handling the timezone correctly, this result would be an hour off (2017-09-08 13:36:20) because the birth date falls in PST, and the celebration date falls in PDT.
 
 Also note that this library correctly handles the changes in timezone rules throughout the decades.  Several Apr 24ths have fallen within daylight saving over the decades, all of them since 1987.
+
+<a name="year_day"></a>
+### Calculating Ordinal Dates
+(by [Roland Bock](https://github.com/rbock))
+
+An [ordinal date](https://en.wikipedia.org/wiki/Ordinal_date) consists of a year and a day of year (1st of January being day 1, 31st of December being day 365 or day 366). The year can be obtained directly from year_month_day. And calculating the day is wonderfully easy. In the code below we make us of the fact that year_month_day can deal with invalid dates like the 0th of January:
+
+    int main()
+    {
+       using namespace date;
+       
+       const auto time = std::chrono::system_clock::now();
+       const auto daypoint = floor<days>(time);
+       const auto ymd = year_month_day{daypoint};
+       
+       // calculating the year and the day of the year
+       const auto year = ymd.year();
+       const auto year_day = daypoint - day_point{year/jan/0};
+       
+       std::cout << year << '-' << std::setfill('0') << std::setw(3) << year_day.count() << std::endl;
+       
+       // inverse calculation and check
+       assert(ymd == year_month_day{day_point{year/jan/0} + year_day});
+    }
 
 ***
 
