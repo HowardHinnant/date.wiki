@@ -384,7 +384,7 @@ Let's say you want to search the globe, and all time, for time zones when the da
                 auto info = z.get_info(begin, tz::utc);
                 if (info.save != 0h && info.save != 1h)
                 {
-                    std::cout << z.name() << " has an daylight savings offset of "
+                    std::cout << z.name() << " has a daylight savings offset of "
                               << info.save.count() << "min from " << info.begin
                               << " UTC to " << info.end << " UTC with the abbreviation "
                               << info.abbrev << '\n';
@@ -414,6 +414,12 @@ For this example, we are looking for those periods when the `save` is neither 0 
 To increment the loop, set the local variable `begin` to `info.end`, and look up a new `Info`.
 
 It is really remarkably simple to search the globe and and all time for interesting chronological events related to timezone transitions.
+
+Sample output of this program:
+
+    Africa/Accra has a daylight savings offset of 20min from 1920-09-01 00:00:00 UTC to 1920-12-30 23:40:00 UTC with the abbreviation GHST
+    ...
+
 
 ***
 
