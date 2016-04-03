@@ -2,6 +2,7 @@ Welcome to the date wiki!
 
 * [Date Documentation Paper](http://howardhinnant.github.io/date_v2.html)
 * [Time Zone Documentation Paper](http://howardhinnant.github.io/tz.html)
+* [ISO Week Documentation Paper](http://howardhinnant.github.io/iso_week.html)
 * [Examples and Recipes](Examples-and-Recipes)
 * [Boost datetime Examples Translated](Boost-datetime-Examples-Translated)
 * [FAQ](FAQ)
