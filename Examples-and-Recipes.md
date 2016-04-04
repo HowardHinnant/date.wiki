@@ -181,10 +181,10 @@ Here is a function to perform that conversion:
     {
         using namespace date;
         using namespace std::chrono;
-        auto utc = utc_clock::sys_to_utc(day_point(y/jan/1)) + us;
+        auto utc = utc_clock::sys_to_utc(day_point{y/jan/1}) + us;
         auto sys = utc_clock::utc_to_sys(utc);
         auto dp = floor<days>(sys);
-        auto d = dp - day_point(1958_y/jan/1);
+        auto d = dp - day_point{1958_y/jan/1};
         us = utc - utc_clock::sys_to_utc(dp);
         auto ms = duration_cast<milliseconds>(us);
         us -= ms;
