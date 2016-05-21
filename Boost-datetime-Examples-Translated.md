@@ -110,9 +110,8 @@ look if ported to this library.
             auto d = year(y)/m/day;
             if (!d.ok())
                 throw std::exception{};
-            auto birthday = sys_days(d);
-            auto today = floor<days>(current_zone()
-                                       ->to_local(system_clock::now()).first);
+            auto birthday = local_days{d};
+            auto today = floor<days>(current_zone()->to_local(system_clock::now()));
             auto days_alive = today - birthday;
             if (days_alive == days{1})
                 std::cout << "Born yesterday, very funny\n";
