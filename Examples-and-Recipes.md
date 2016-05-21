@@ -328,8 +328,8 @@ This example demonstrates both some simple date arithmetic, and how to handle di
 
 One first creates the local time, and then pairs that to the time zone "America/Los_Angeles" using `make_zoned`.  Then add 2Gs to the `sys_time` (not the `local_time`) of `birthday`.  This outputs:
 
-`born : 1954-04-24 10:03:00 PST`
-`2Gs birthday: 2017-09-08 14:36:20 PDT`
+    born : 1954-04-24 10:03:00 PST
+    2Gs birthday: 2017-09-08 14:36:20 PDT
 
 Note that without handling the timezone correctly, this result would be an hour off (2017-09-08 13:36:20) because the birth date falls in PST, and the celebration date falls in PDT.
 
