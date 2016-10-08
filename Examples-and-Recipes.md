@@ -574,11 +574,11 @@ Here is a function to perform that conversion:
     {
         using namespace date;
         using namespace std::chrono;
-        auto utc = utc_clock::sys_to_utc(sys_days{y/jan/1}) + us;
-        auto sys = utc_clock::utc_to_sys(utc);
+        auto utc = to_utc_time(sys_days{y/jan/1}) + us;
+        auto sys = to_sys_time(utc);
         auto dp = floor<days>(sys);
         auto d = dp - sys_days{1958_y/jan/1};
-        us = utc - utc_clock::sys_to_utc(dp);
+        us = utc - to_utc_time(dp);
         auto ms = duration_cast<milliseconds>(us);
         us -= ms;
         return {static_cast<std::uint16_t>(d.count()),
