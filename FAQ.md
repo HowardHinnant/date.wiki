@@ -1,4 +1,4 @@
-##Contents
+## Contents
 - [Why can't I do day arithmetic on a `year_month_day`?](#day_arithmetic)
 - [Why is `local_t` not a proper clock?](#local_t)
 
