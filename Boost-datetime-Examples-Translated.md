@@ -129,30 +129,28 @@ main()
 ```
 <a name="Last_Day_of_the_Months"></a>
 ### Last Day of the Months
+```c++
+#include "date.h"
+#include <cassert>
+#include <iostream>
 
-    #include "date.h"
-    #include <cassert>
-    #include <iostream>
-
-    int
-    main()
-    {
-        using namespace date;
-        int yi;
-        std::cout << "   Enter Year(ex: 2002): ";
-        std::cin >> yi;
-        auto y = year{yi};
-        assert(y.ok());
-        unsigned mi;
-        std::cout << "   Enter Month(1..12): ";
-        std::cin >> mi;
-        auto m = month{mi};
-        assert(m.ok());
-        auto start_of_next_year = y/jan/1 + years{1};
-        for (auto d = y/m/1; d < start_of_next_year; d += months{1})
-            std::cout << year_month_day{d.year()/d.month()/last} << '\n';
-    }
-
+int
+main()
+{
+    using namespace date;
+    std::cout << "   Enter Year(ex: 2002): ";
+    year y;
+    std::cin >> parse("%Y", y);
+    assert(!std::cin.fail());
+    std::cout << "   Enter Month(1..12): ";
+    month m;
+    std::cin >> parse(" %m", m);
+    assert(!std::cin.fail());
+    auto start_of_next_year = y/jan + years{1};
+    for (auto ym = y/m; ym < start_of_next_year; ym += months{1})
+        std::cout << year_month_day{ym/last} << '\n';
+}
+```
 <a name="Localization_Demonstration"></a>
 ### Localization Demonstration
 
