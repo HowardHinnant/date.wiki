@@ -72,7 +72,8 @@ If you need to find out the current time where you _aren't_, then that is a simp
 int
 main()
 {
-    std::cout << date::make_zoned("Asia/Shanghai", std::chrono::system_clock::now()) << '\n';
+    std::cout << date::make_zoned("Asia/Shanghai",
+                                  std::chrono::system_clock::now()) << '\n';
 }
 ```
 
