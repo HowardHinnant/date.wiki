@@ -291,38 +291,35 @@ main()
 ```
 <a name="Print_Month"></a>
 ### Print Month
+```c++
+#include "date.h"
+#include <iostream>
 
-    #include "date.h"
-    #include <iostream>
-
-    int
-    main()
+int
+main()
+{
+    using namespace date;
+    try
     {
+        std::cin.exceptions(std::ios::failbit);
         std::cout << "Enter Year: ";
-        int yi, mi;
-        std::cin >> yi;
+        year y;
+        std::cin >> parse("%Y", y);
         std::cout << "Enter Month(1..12): ";
-        std::cin >> mi;
-        try
-        {
-            using namespace date;
-            auto ym = year(yi)/mi;
-            if (!ym.ok())
-                throw std::runtime_error("Bad year or month: "
-                             + std::to_string(yi) + "/" + std::to_string(mi));
-            auto wd = weekday{ym/1};
-            auto endOfMonth = (ym/last).day();
-            for (auto d = 1_d; d <= endOfMonth; d += days{1}, wd += days{1})
-                std::cout << ym.year() << '-' << ym.month() << '-'
-                          << d << " [" << wd << "]\n";
-        }
-        catch (const std::exception& e)
-        {
-            std::cerr << "Error bad date, check your entry: \n"
-                      << "  Details: " << e.what() << '\n';
-        }
+        month m;
+        std::cin >> parse(" %m", m);
+        auto ym = y/m;
+        auto endOfMonth = (ym/last).day();
+        for (auto d = 1_d; d <= endOfMonth; d += days{1})
+            std::cout << format("%F [%a]\n", ym/d);
     }
-
+    catch (const std::exception& e)
+    {
+        std::cerr << "Error bad date, check your entry: \n"
+                  << "  Details: " << e.what() << '\n';
+    }
+}
+```
 <a name="Month_Adding"></a>
 ### Month Adding
 
