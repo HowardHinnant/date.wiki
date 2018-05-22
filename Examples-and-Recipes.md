@@ -257,10 +257,10 @@ to_tm(date::zoned_seconds tp)
     t.tm_sec  = tod.seconds().count();
     t.tm_min  = tod.minutes().count();
     t.tm_hour = tod.hours().count();
-    t.tm_mday = unsigned{ymd.day()};
-    t.tm_mon  = unsigned{ymd.month()} - 1;
-    t.tm_year = int{ymd.year()} - 1900;
-    t.tm_wday = unsigned{weekday{ld}};
+    t.tm_mday = (ymd.day() - 0_d).count();
+    t.tm_mon  = (ymd.month() - January).count();
+    t.tm_year = (ymd.year() - 1900_y).count();
+    t.tm_wday = (weekday{ld} - Sunday).count();
     t.tm_yday = (ld - local_days{ymd.year()/jan/1}).count();
     t.tm_isdst = tp.get_info().save != minutes{0};
     return t;
@@ -274,8 +274,6 @@ Next we truncate the `local_seconds` into `local_days` using the `floor<days>(lt
 The time of day is just the difference between the seconds-precision `time_point` and the days-precision `time_point`, which gives us the seconds since midnight.  This duration can be broken down into a `{hours, minutes, seconds}` struct by converting it to a `time_of_day<seconds>`.  In C++17 the `<seconds>` template parameter will be deduced by the seconds-presion duration used in the constructor.
 
 Now we just start filling out the `tm`, being careful to bias the month and year correctly.  It is also good practice to first zero the entire `tm` so as to zero-out any platform-specific fields of the `tm`.
-
-The `weekday` encoding of this library is the same encoding used in C, and so that conversion is straight forward, going from `local_days`, to `weekday`, to `unsigned`, and finally to `int`.
 
 The computation for days-since-Jan 1 is found by simply subtracting the expression for New Years day for the current year from the already stored `local_days` value.
 
@@ -705,10 +703,10 @@ std::tm to_calendar_time(std::chrono::time_point<Clock, Duration> tp)
     result.tm_sec   = tod.seconds().count();
     result.tm_min   = tod.minutes().count();
     result.tm_hour  = tod.hours().count();
-    result.tm_mday  = unsigned(ymd.day());
-    result.tm_mon   = unsigned(ymd.month()) - 1u; // Zero-based!
-    result.tm_year  = int(ymd.year()) - 1900;
-    result.tm_wday  = unsigned(weekday);
+    result.tm_mday  = (ymd.day() - 0_d).count();
+    result.tm_mon   = (ymd.month() - January).count();
+    result.tm_year  = (ymd.year() - 1900_y).count();
+    result.tm_wday  = (weekday - Sunday).count();
     result.tm_yday  = daysSinceJan1.count();
     result.tm_isdst = -1; // Information not available
     return result;
