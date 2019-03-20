@@ -137,8 +137,8 @@ main()
 {
     using namespace std::chrono;
     using namespace date;
-    auto ny = make_zoned("America/New_York", local_days{jul/8/2016} + 9h);
-    auto moscow = make_zoned("Europe/Moscow", ny);
+    zoned_time ny{"America/New_York", local_days{jul/8/2016} + 9h};
+    zoned_time moscow{"Europe/Moscow", ny};
     std::cout << ny << '\n';
     std::cout << moscow << '\n';
 }
