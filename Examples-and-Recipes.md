@@ -103,8 +103,8 @@ int
 main()
 {
     auto current_time = std::chrono::system_clock::now();
-    auto la = date::make_zoned("America/Los_Angeles", current_time);
-    auto sy = date::make_zoned("Australia/Sydney", current_time);
+    auto la = date::zoned_time{"America/Los_Angeles", current_time};
+    auto sy = date::zoned_time{"Australia/Sydney", current_time};
     std::cout << date::format("%T\n", sy.get_local_time() - la.get_local_time());
 }
 ```
