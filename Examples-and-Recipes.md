@@ -50,8 +50,8 @@ This couldn't be easier:
 int
 main()
 {
-    std::cout << date::make_zoned(date::current_zone(),
-                                  std::chrono::system_clock::now()) << '\n';
+    std::cout << date::zoned_time{date::current_zone(),
+                                  std::chrono::system_clock::now()} << '\n';
 }
 ```
 
