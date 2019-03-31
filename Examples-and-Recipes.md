@@ -2146,7 +2146,7 @@ main()
 {
     using namespace date;
     using namespace std::chrono;
-    std::cout << format("%F %T\n", sys_days{nov/29/2016} + 15h + 13min + 35_ufn);
+    std::cout << format("%F %T\n", sys_days{November/29/2016} + 15h + 13min + 35_ufn);
 }
 ```
 
